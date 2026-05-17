@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Firdatul Janiah — HR Services Intern Portfolio | Abbott</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue:    #009CDE;
+    --blue2:   #007ab5;
+    --dark:    #0D1117;
+    --navy:    #111827;
+    --ink:     #1e293b;
+    --gray:    #64748b;
+    --lgray:   #94a3b8;
+    --muted:   #f0f8fd;
+    --white:   #ffffff;
+    --border:  #e2e8f0;
+    --ff-serif: 'Cormorant Garamond', Georgia, serif;
+    --ff-sans:  'DM Sans', system-ui, sans-serif;
+    --radius:  6px;
+    --trans:   cubic-bezier(.4,0,.2,1);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body { font-family: var(--ff-sans); color: var(--ink); background: var(--white); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .65s var(--trans), transform .65s var(--trans); }
+  .reveal.visible { opacity: 1; transform: none; }
+  .reveal-delay-1 { transition-delay: .1s; }
+  .reveal-delay-2 { transition-delay: .2s; }
+  .reveal-delay-3 { transition-delay: .3s; }
+  .reveal-delay-4 { transition-delay: .4s; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo { font-family: var(--ff-serif); font-size: 1.15rem; font-weight: 600; color: var(--dark); letter-spacing: .02em; }
+  .nav-logo span { color: var(--blue); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { font-size: .82rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--gray); transition: color .2s; }
+  .nav-links a:hover { color: var(--blue); }
+  .nav-cta { background: var(--blue); color: #fff; padding: 8px 20px; border-radius: 4px; font-size: .82rem; font-weight: 600; letter-spacing: .04em; transition: background .2s; }
+  .nav-cta:hover { background: var(--blue2); }
+
+  /* ─── HERO ─── */
+  .hero { min-height: 100vh; background: var(--dark); display: flex; align-items: center; position: relative; overflow: hidden; padding: 100px 48px 80px; }
+  .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 60% at 110% 50%, rgba(0,156,222,.14) 0%, transparent 70%), radial-gradient(ellipse 40% 40% at -10% 80%, rgba(0,156,222,.08) 0%, transparent 70%); }
+  .hero-grid { position: absolute; inset: 0; opacity: .04; background-image: linear-gradient(var(--blue) 1px, transparent 1px), linear-gradient(90deg, var(--blue) 1px, transparent 1px); background-size: 48px 48px; }
+  .hero-content { max-width: 880px; position: relative; z-index: 2; }
+  .hero-tag { display: inline-flex; align-items: center; gap: 8px; background: rgba(0,156,222,.12); border: 1px solid rgba(0,156,222,.3); color: var(--blue); padding: 6px 14px; border-radius: 20px; font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 28px; }
+  .hero-tag::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
+  .hero h1 { font-family: var(--ff-serif); font-size: clamp(3rem, 7vw, 5.5rem); font-weight: 600; color: var(--white); line-height: 1.08; margin-bottom: 12px; }
+  .hero h1 em { color: var(--blue); font-style: italic; }
+  .hero-sub { font-size: 1.05rem; color: #94a3b8; margin-bottom: 36px; max-width: 560px; line-height: 1.7; }
+  .hero-interests { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 44px; }
+  .interest-tag { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); color: #cbd5e1; padding: 7px 16px; border-radius: 4px; font-size: .82rem; font-weight: 500; letter-spacing: .02em; }
+  .hero-contacts { display: flex; flex-wrap: wrap; gap: 20px; }
+  .hero-contacts a { display: flex; align-items: center; gap: 7px; color: var(--lgray); font-size: .88rem; transition: color .2s; }
+  .hero-contacts a:hover { color: var(--blue); }
+  .hero-contacts .icon { font-size: 1.1rem; }
+
+  section { padding: 90px 48px; }
+  .container { max-width: 960px; margin: 0 auto; }
+  .section-label { display: flex; align-items: center; gap: 12px; margin-bottom: 48px; flex-direction: row; }
+  .section-label::before { content: ''; width: 32px; min-width: 32px; height: 3px; min-height: 3px; max-height: 3px; background: var(--blue); border-radius: 2px; display: block; flex-shrink: 0; align-self: center; }
+  .section-label span { font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--blue); }
+  .section-title { font-family: var(--ff-serif); font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 600; color: var(--dark); line-height: 1.3; margin-bottom: 16px; font-style: normal; }
+  .section-subtitle { font-size: 1rem; color: var(--gray); max-width: 580px; }
+
+  /* ─── ABOUT ─── */
+  .about-section { background: var(--muted); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+  .about-text p { font-size: .97rem; color: #475569; line-height: 1.85; margin-bottom: 16px; }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .stat-card { background: var(--white); border-left: 3px solid var(--blue); padding: 20px 22px; border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+  .stat-num { font-family: var(--ff-serif); font-size: 2.1rem; font-weight: 700; color: var(--dark); line-height: 1; margin-bottom: 4px; }
+  .stat-label { font-size: .78rem; color: var(--gray); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; }
+
+  /* ─── VALUES ─── */
+  .values-section { background: var(--dark); }
+  .values-section .section-title { color: var(--white); }
+  .values-section .section-subtitle { color: #94a3b8; }
+  .values-section .section-label span { color: var(--blue); }
+  .values-intro { font-size: .93rem; color: #94a3b8; margin-bottom: 40px; max-width: 620px; line-height: 1.75; }
+  .values-table { width: 100%; border-collapse: collapse; border-radius: 8px; overflow: hidden; }
+  .values-table thead { background: var(--blue); }
+  .values-table thead th { padding: 14px 20px; text-align: left; font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #fff; }
+  .values-table tbody tr { border-bottom: 1px solid rgba(255,255,255,.06); transition: background .2s; }
+  .values-table tbody tr:hover { background: rgba(0,156,222,.05); }
+  .values-table td { padding: 18px 20px; font-size: .9rem; vertical-align: top; }
+  .values-table td:first-child { color: var(--blue); font-weight: 700; letter-spacing: .04em; width: 180px; font-size: .85rem; }
+  .values-table td:nth-child(2) { color: #e2e8f0; font-weight: 500; width: 220px; }
+  .values-table td:last-child { color: #94a3b8; font-size: .85rem; line-height: 1.6; }
+
+  /* ─── EXPERIENCE ─── */
+  .experience-section { background: var(--white); }
+  .exp-list { display: flex; flex-direction: column; gap: 0; }
+  .exp-card { display: grid; grid-template-columns: 200px 1fr; gap: 36px; padding: 36px 0; border-bottom: 1px solid var(--border); }
+  .exp-card:last-child { border-bottom: none; }
+  .exp-period { font-size: .78rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--blue); margin-bottom: 4px; }
+  .exp-company { font-size: .85rem; color: var(--gray); font-weight: 500; }
+  .exp-role { font-family: var(--ff-serif); font-size: 1.35rem; font-weight: 600; color: var(--dark); margin-bottom: 10px; line-height: 1.3; }
+  .exp-desc { font-size: .9rem; color: #475569; line-height: 1.75; margin-bottom: 14px; }
+  .exp-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+  .exp-tag { background: var(--muted); border: 1px solid var(--border); color: var(--gray); padding: 4px 12px; border-radius: 20px; font-size: .76rem; font-weight: 600; letter-spacing: .03em; }
+
+  /* ─── LEADERSHIP ─── */
+  .leadership-section { background: var(--muted); }
+  .leader-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .leader-card { padding: 26px; border: 1px solid var(--border); border-radius: 8px; background: var(--white); transition: border-color .2s, box-shadow .2s; }
+  .leader-card:hover { border-color: var(--blue); box-shadow: 0 4px 16px rgba(0,156,222,.1); }
+  .leader-badge { display: inline-block; background: rgba(0,156,222,.1); color: var(--blue); font-size: .72rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; padding: 4px 10px; border-radius: 20px; margin-bottom: 12px; }
+  .leader-role { font-family: var(--ff-serif); font-size: 1.15rem; font-weight: 700; color: var(--dark); margin-bottom: 4px; line-height: 1.3; }
+  .leader-org { font-size: .82rem; color: var(--gray); margin-bottom: 10px; }
+  .leader-desc { font-size: .87rem; color: #475569; line-height: 1.7; }
+
+  /* ─── CERTS ─── */
+  .certs-section { background: var(--white); }
+  .cert-gallery-intro { font-size: .93rem; color: var(--gray); margin-bottom: 32px; }
+  .cert-gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+  .cert-gallery-item { background: var(--white); border: 2px solid var(--border); border-radius: 10px; overflow: hidden; cursor: pointer; transition: border-color .2s, box-shadow .2s, transform .2s; position: relative; }
+  .cert-gallery-item:hover { border-color: var(--blue); box-shadow: 0 6px 20px rgba(0,156,222,.15); transform: translateY(-3px); }
+  .cert-gallery-item img { width: 100%; aspect-ratio: 16/11; object-fit: cover; display: block; }
+  .cert-gallery-label { padding: 10px 12px; font-size: .76rem; font-weight: 600; color: var(--ink); line-height: 1.35; border-top: 1px solid var(--border); }
+  .cert-gallery-label span { display: block; color: var(--blue); font-size: .7rem; margin-top: 2px; font-weight: 500; }
+
+  /* Other certs */
+  .other-certs-section { margin-top: 36px; }
+  .other-certs-title { font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gray); margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+  .other-certs-title::before { content: ''; width: 20px; height: 2px; background: var(--border); border-radius: 2px; }
+  .other-certs-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .other-certs-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .other-cert-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px 16px; background: var(--muted); border: 1px solid var(--border); border-radius: 7px; }
+  .other-cert-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 2px; }
+  .other-cert-name { font-size: .84rem; font-weight: 600; color: var(--ink); line-height: 1.35; margin-bottom: 2px; }
+  .other-cert-issuer { font-size: .74rem; color: var(--gray); }
+
+  /* ─── SKILLS ─── */
+  .skills-section { background: var(--muted); }
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .skills-group-title { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+  .skills-group-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .skill-item { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .skill-label { font-size: .88rem; font-weight: 500; color: var(--ink); min-width: 200px; }
+  .skill-bar { flex: 1; height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+  .skill-fill { height: 100%; background: linear-gradient(90deg, var(--blue), #5dc4f0); border-radius: 2px; transform-origin: left; transform: scaleX(0); transition: transform 1s var(--trans); }
+
+  /* ─── INITIATIVE ─── */
+  .initiative-section { background: var(--dark); position: relative; overflow: hidden; }
+  .initiative-section .section-title { color: var(--white); }
+  .init-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 50% 70% at 90% 50%, rgba(0,156,222,.09) 0%, transparent 70%); pointer-events: none; }
+  .init-box { background: rgba(255,255,255,.04); border: 1px solid rgba(0,156,222,.2); border-radius: 12px; padding: 48px; position: relative; z-index: 2; }
+  .init-name { font-family: var(--ff-serif); font-size: 2.2rem; font-weight: 700; color: var(--blue); margin-bottom: 6px; }
+  .init-tagline { font-size: 1rem; color: #94a3b8; margin-bottom: 32px; font-style: italic; }
+  .init-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin-bottom: 32px; }
+  .init-col-title { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .09em; color: var(--blue); margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid rgba(0,156,222,.25); }
+  .init-list { list-style: none; }
+  .init-list li { font-size: .87rem; color: #94a3b8; padding: 6px 0; display: flex; align-items: flex-start; gap: 8px; line-height: 1.5; }
+  .init-list li::before { content: '→'; color: var(--blue); font-weight: 700; flex-shrink: 0; }
+  .init-align { background: rgba(0,156,222,.08); border: 1px solid rgba(0,156,222,.2); border-radius: 8px; padding: 20px 24px; margin-top: 24px; }
+  .init-align-title { color: var(--blue); font-weight: 700; font-size: .85rem; letter-spacing: .04em; margin-bottom: 8px; text-transform: uppercase; }
+  .init-align-text { color: #94a3b8; font-size: .88rem; line-height: 1.7; }
+
+  /* ─── LIGHTBOX ─── */
+  .lightbox { display: none; position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,.92); backdrop-filter: blur(8px); align-items: center; justify-content: center; padding: 20px; }
+  .lightbox.active { display: flex; }
+  .lightbox-inner { position: relative; max-width: 900px; width: 100%; }
+  .lightbox-img { width: 100%; max-height: 80vh; object-fit: contain; border-radius: 8px; }
+  .lightbox-caption { text-align: center; color: #94a3b8; font-size: .88rem; margin-top: 14px; }
+  .lightbox-close { position: absolute; top: -44px; right: 0; background: none; border: none; color: white; font-size: 1.8rem; cursor: pointer; opacity: .7; transition: opacity .2s; line-height: 1; }
+  .lightbox-close:hover { opacity: 1; }
+  .lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,.12); border: none; color: white; font-size: 1.4rem; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; transition: background .2s; display: flex; align-items: center; justify-content: center; }
+  .lightbox-nav:hover { background: rgba(255,255,255,.25); }
+  .lightbox-prev { left: -56px; }
+  .lightbox-next { right: -56px; }
+  .lightbox-counter { text-align: center; color: #64748b; font-size: .78rem; margin-top: 8px; }
+
+  footer { background: var(--navy); padding: 56px 48px; text-align: center; }
+  .footer-name { font-family: var(--ff-serif); font-size: 2rem; color: var(--white); margin-bottom: 8px; }
+  .footer-role { font-size: .88rem; color: #94a3b8; margin-bottom: 32px; letter-spacing: .04em; }
+  .footer-contacts { display: flex; justify-content: center; flex-wrap: wrap; gap: 24px; margin-bottom: 32px; }
+  .footer-contacts a { color: #64748b; font-size: .85rem; transition: color .2s; display: flex; align-items: center; gap: 6px; }
+  .footer-contacts a:hover { color: var(--blue); }
+  .footer-line { width: 48px; height: 2px; background: var(--blue); margin: 0 auto 20px; }
+  .footer-note { font-size: .8rem; color: #334155; }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    section { padding: 64px 24px; }
+    .hero { padding: 100px 24px 80px; }
+    .about-grid, .leader-grid, .skills-grid, .init-grid { grid-template-columns: 1fr; }
+    .exp-card { grid-template-columns: 1fr; gap: 12px; }
+    .cert-gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .lightbox-prev { left: -40px; }
+    .lightbox-next { right: -40px; }
+    footer { padding: 48px 24px; }
+    .other-certs-list { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightboxIfBg(event)">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <button class="lightbox-nav lightbox-prev" onclick="navigateLightbox(-1)">‹</button>
+    <img class="lightbox-img" id="lightbox-img" src="" alt="">
+    <button class="lightbox-nav lightbox-next" onclick="navigateLightbox(1)">›</button>
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+    <div class="lightbox-counter" id="lightbox-counter"></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Firdatul <span>Janiah</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#values">Values</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#leadership">Leadership</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#initiative">Initiative</a></li>
+  </ul>
+  <a href="https://wa.me/6281285192910?text=Hi%20Firdatul%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20connect!" target="_blank" class="nav-cta">Get in Touch</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">HR Services Intern Candidate — Abbott Global HR Services</div>
+    <h1>Serving People with<br><em>Care,</em> Precision &<br>Purpose</h1>
+    <p class="hero-sub">Psychology student with operational excellence, cross-cultural coordination, and high-volume administrative experience — passionate about delivering accurate, compassionate HR concierge service and helping Abbott employees thrive at every stage of their careers.</p>
+    <div class="hero-interests">
+      <span class="interest-tag">HR Operations & Concierge</span>
+      <span class="interest-tag">Employee Service Excellence</span>
+      <span class="interest-tag">Data Accuracy & Reporting</span>
+      <span class="interest-tag">Cross-cultural Communication</span>
+      <span class="interest-tag">Continuous Process Improvement</span>
+    </div>
+    <div class="hero-contacts">
+      <a href="tel:+6281285192910"><span class="icon">📞</span>(+62) 812-8519-2910</a>
+      <a href="mailto:fjaniah24@gmail.com"><span class="icon">✉️</span>fjaniah24@gmail.com</a>
+      <a href="https://linkedin.com/in/firdatuljaniah" target="_blank"><span class="icon">🔗</span>linkedin.com/in/firdatuljaniah</a>
+      <a><span class="icon">📍</span>Tangerang, Indonesia</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="section-label reveal"><span>About Me</span></div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <h2 class="section-title" style="font-style:normal;">Operationally Precise.<br>Service&#8209;Oriented.<br>People&#8209;First.</h2>
+        <p>I am a 5th-semester Psychology student at Pelita Harapan University with a genuine passion for HR operations, employee experience, and service excellence. My background spans administrative coordination, cross-cultural stakeholder liaison, and high-volume operational management — equipping me for the fast-paced, detail-driven environment of Abbott's Global HR Services team.</p>
+        <p>From managing daily administrative reporting at a multi-sector business to serving as the primary point-of-contact for an expatriate family across cultures, and co-leading community campaigns reaching 150,000+ people — I bring meticulous attention to detail, a sense of urgency, and a genuine care for people that directly mirrors the concierge spirit Abbott's HR service center is built on.</p>
+        <p>I am proficient in English (C2, EF SET 80/100), experienced with MS Office and Google Workspace, and deeply committed to providing accurate, timely, and professional HR support. I am ready to contribute to Abbott's mission of helping people live fuller, healthier lives — starting from within the organization.</p>
+      </div>
+      <div class="about-stats reveal reveal-delay-2">
+        <div class="stat-card"><div class="stat-num">150K+</div><div class="stat-label">Social Media Reach — Community Campaign</div></div>
+        <div class="stat-card"><div class="stat-num">1,325</div><div class="stat-label">Community Members Engaged Directly</div></div>
+        <div class="stat-card"><div class="stat-num">2,200+</div><div class="stat-label">Operations Coordinated (LPG Cylinders, 2023)</div></div>
+        <div class="stat-card"><div class="stat-num">C2</div><div class="stat-label">English Proficiency — EF SET Certified (80/100)</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values-section" id="values">
+  <div class="container">
+    <div class="section-label reveal"><span>PACE Value Alignment</span></div>
+    <h2 class="section-title reveal">Aligned with Abbott's PACE Values</h2>
+    <p class="values-intro reveal reveal-delay-1">Abbott's PACE values — Patient-centered, Accountable, Collaborative, Entrepreneurial — reflect how I approach every role and relationship. They are not abstract ideals; they are the way I have operated across every experience that shaped me.</p>
+    <table class="values-table reveal reveal-delay-2">
+      <thead><tr><th>PACE Value</th><th>My Experience</th><th>How It Shows</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>🏥 Patient-centered</td>
+          <td>Service-first mindset in every role</td>
+          <td>Served as primary liaison for expatriate family across cultures with discretion and care; committed to understanding each request before acting — mirroring HR concierge service with empathy and accuracy.</td>
+        </tr>
+        <tr>
+          <td>✅ Accountable</td>
+          <td>Reliability under high-volume demands</td>
+          <td>Produced daily, weekly, and monthly operational reports for a multi-sector distribution business; met milestones of 2,200+ coordinated operations in 2023. Trusted to handle confidential documents independently.</td>
+        </tr>
+        <tr>
+          <td>🤝 Collaborative</td>
+          <td>Cross-functional & multicultural teamwork</td>
+          <td>Co-launched Indonesia's first corporate internship with Samsung (Xtrenship); coordinated multi-stakeholder campaigns with NGOs, banks, and government bodies; co-led community programs engaging 1,325+ participants.</td>
+        </tr>
+        <tr>
+          <td>💡 Entrepreneurial</td>
+          <td>Proactive improvement & ownership</td>
+          <td>Identified and acted on growth opportunities in campaigns (+30% participation growth, 150K+ reach); spearheaded process improvements in distribution operations; earned 8+ certifications from global platforms through self-initiative.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience-section" id="experience">
+  <div class="container">
+    <div class="section-label reveal"><span>Professional Experience</span></div>
+    <h2 class="section-title reveal">Work Experience</h2>
+    <div class="exp-list">
+
+      <div class="exp-card reveal">
+        <div class="exp-meta">
+          <div class="exp-period">Mar 2024 – Present</div>
+          <div class="exp-company">OS Selna Jaya · South Jakarta</div>
+        </div>
+        <div>
+          <div class="exp-role">Personal Assistant</div>
+          <p class="exp-desc">Delivered full concierge-level administrative support for an expatriate Japanese-Chinese family, ensuring seamless daily operations across scheduling, international logistics, and confidential document handling. Served as the primary liaison between employer and local service providers — developing cross-cultural communication, accuracy, and discretion practices directly transferable to Abbott's HR service center environment. Managed high-frequency, repetitive requests with a consistent sense of professionalism and urgency.</p>
+          <div class="exp-tags">
+            <span class="exp-tag">Concierge Service</span>
+            <span class="exp-tag">Scheduling & Coordination</span>
+            <span class="exp-tag">Confidential Document Handling</span>
+            <span class="exp-tag">Cross-cultural Communication</span>
+            <span class="exp-tag">Stakeholder Liaison</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-card reveal">
+        <div class="exp-meta">
+          <div class="exp-period">Dec 2021 – Jan 2024</div>
+          <div class="exp-company">Pertamina LPG Agent · Tangerang</div>
+        </div>
+        <div>
+          <div class="exp-role">Administration & Business Development Officer</div>
+          <p class="exp-desc">Managed end-to-end operational reporting and distribution planning for a multi-sector business under high-volume demands. Produced daily, weekly, and monthly reports to support data-driven decisions. Coordinated supplier and customer communication while maintaining meticulous records — achieving the highest distribution milestone of 2,200+ cylinders in 2023. This role built my capacity for accuracy, reliability, and efficiency under repetitive, high-volume workloads — directly aligned with Abbott HR Services' operational model.</p>
+          <div class="exp-tags">
+            <span class="exp-tag">High-volume Operations</span>
+            <span class="exp-tag">Data Documentation</span>
+            <span class="exp-tag">Operational Reporting</span>
+            <span class="exp-tag">Record-keeping</span>
+            <span class="exp-tag">Process Adherence</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-card reveal">
+        <div class="exp-meta">
+          <div class="exp-period">Mar 2022 – Sep 2022</div>
+          <div class="exp-company">OpportuNest × Samsung · Remote</div>
+        </div>
+        <div>
+          <div class="exp-role">Product Management Intern</div>
+          <p class="exp-desc">Collaborated with Business Development and IT teams to co-launch Xtrenship — Indonesia's first corporate internship program in partnership with Samsung. Conducted market research, tracked project milestones, facilitated cross-functional coordination, and contributed to stakeholder engagement throughout the full product rollout cycle. Gained practical exposure to structured processes, cross-team collaboration, and managing deliverables in a time-sensitive environment.</p>
+          <div class="exp-tags">
+            <span class="exp-tag">Cross-functional Collaboration</span>
+            <span class="exp-tag">Project Coordination</span>
+            <span class="exp-tag">Market Research</span>
+            <span class="exp-tag">Stakeholder Communication</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section class="leadership-section" id="leadership">
+  <div class="container">
+    <div class="section-label reveal"><span>Leadership & Community</span></div>
+    <h2 class="section-title reveal">Leadership & Community Engagement</h2>
+    <p class="section-subtitle reveal reveal-delay-1" style="margin-bottom:36px;">Cross-sector leadership that demonstrates collaboration, initiative, and the ability to engage diverse communities — aligned with Abbott's commitment to diversity, inclusion, and global community health.</p>
+    <div class="leader-grid">
+
+      <div class="leader-card reveal">
+        <div class="leader-badge">Campaign Director</div>
+        <div class="leader-role">Environmental Awareness Director — "Keren Tanpa Plastik"</div>
+        <div class="leader-org">Ancol × TeensGoGreen · Sep–Dec 2023</div>
+        <p class="leader-desc">Directed a comprehensive public campaign to reduce single-use plastic use, combining in-person engagement with targeted digital outreach. Achieved +30% participation growth, 1,325+ direct participants, 150K+ social media reach, and 6,800+ interactions — demonstrating ownership, data-driven improvement, and the ability to manage high-volume multi-channel efforts.</p>
+      </div>
+
+      <div class="leader-card reveal reveal-delay-1">
+        <div class="leader-badge">Field Coordinator</div>
+        <div class="leader-role">Mangrove Planting & Community Program Lead</div>
+        <div class="leader-org">Multiple Organisations · 2022–2023</div>
+        <p class="leader-desc">Spearheaded a 200-mangrove planting initiative and co-led welfare programs benefiting 300+ community members. Coordinated multi-stakeholder logistics with NGOs and local government bodies — building on-ground community relationships and cross-sector collaboration skills directly applicable to HR service delivery.</p>
+      </div>
+
+      <div class="leader-card reveal reveal-delay-2">
+        <div class="leader-badge">Local Ambassador</div>
+        <div class="leader-role">Y20 G20 Indonesia Local Ambassador</div>
+        <div class="leader-org">Y20 Indonesia · 2022</div>
+        <p class="leader-desc">Selected as Local Ambassador for Y20 G20 Indonesia — representing youth voices in global governance forums. Built relationships across international delegations, demonstrating the cross-cultural communication and professional discretion valued in Abbott's global HR environment. Awarded Certificate of Appreciation for contributions to regional youth dialogue.</p>
+      </div>
+
+      <div class="leader-card reveal reveal-delay-3">
+        <div class="leader-badge">Youth Forum Delegate</div>
+        <div class="leader-role">ASEAN & Global Forum Participant</div>
+        <div class="leader-org">ASEAN & Global Forums · 2022–2023</div>
+        <p class="leader-desc">ASEAN Youth+ Summit 2023 · ASEAN Women CEO Forum 2023 · MIKTA Young Leader Dialogue 2023 · UN Day 2023. Engaged in regional cooperation, women's leadership, and global governance discussions — sharpening perspective on diversity, inclusion, and human-centered leadership that aligns with Abbott's culture.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="certs-section" id="certifications">
+  <div class="container">
+    <div class="section-label reveal"><span>Certifications</span></div>
+    <h2 class="section-title reveal">Certifications & Credentials</h2>
+    <p class="cert-gallery-intro reveal reveal-delay-1">A continuous learner committed to professional growth — with credentials spanning HR fundamentals, business strategy, marketing, and diversity & inclusion from globally recognised institutions.</p>
+
+    <div class="other-certs-section reveal">
+      <div class="other-certs-title">Featured Credentials</div>
+      <div class="other-certs-list">
+        <div class="other-cert-item">
+          <div class="other-cert-icon">🌐</div>
+          <div>
+            <div class="other-cert-name">EF SET English — C2 Proficient</div>
+            <div class="other-cert-issuer">EF SET · May 2026 (80/100)</div>
+          </div>
+        </div>
+        <div class="other-cert-item">
+          <div class="other-cert-icon">🎯</div>
+          <div>
+            <div class="other-cert-name">Talent Acquisition</div>
+            <div class="other-cert-issuer">HRCI / Coursera · Apr 2026</div>
+          </div>
+        </div>
+        <div class="other-cert-item">
+          <div class="other-cert-icon">🤝</div>
+          <div>
+            <div class="other-cert-name">Understanding Diversity & Inclusion</div>
+            <div class="other-cert-issuer">ADP / Coursera · Apr 2026</div>
+          </div>
+        </div>
+        <div class="other-cert-item">
+          <div class="other-cert-icon">🌍</div>
+          <div>
+            <div class="other-cert-name">Diversity & Inclusion in the Workplace</div>
+            <div class="other-cert-issuer">University of Western Australia / Coursera · 2026</div>
+          </div>
+        </div>
+        <div class="other-cert-item">
+          <div class="other-cert-icon">🏆</div>
+          <div>
+            <div class="other-cert-name">Successful Negotiation</div>
+            <div class="other-cert-issuer">University of Michigan / Coursera · 2021</div>
+          </div>
+        </div>
+        <div class="other-cert-item">
+          <div class="other-cert-icon">📋</div>
+          <div>
+            <div class="other-cert-name">Foundations of Project Management</div>
+            <div class="other-cert-issuer">Google / Coursera · 2021</div>
+          </div>
+        </div>
+        <div class="other-cert-item">
+          <div class="other-cert-icon">📊</div>
+          <div>
+            <div class="other-cert-name">Foundations of Business Strategy</div>
+            <div class="other-cert-issuer">University of Virginia / Coursera · 2021</div>
+          </div>
+        </div>
+        <div class="other-cert-item">
+          <div class="other-cert-icon">🏫</div>
+          <div>
+            <div class="other-cert-name">Introduction to Business Management</div>
+            <div class="other-cert-issuer">King's College London / Coursera · 2021</div>
+          </div>
+        </div>
+        <div class="other-cert-item">
+          <div class="other-cert-icon">📱</div>
+          <div>
+            <div class="other-cert-name">Introduction to Social Media Marketing</div>
+            <div class="other-cert-issuer">Meta / Coursera · 2021</div>
+          </div>
+        </div>
+        <div class="other-cert-item">
+          <div class="other-cert-icon">📈</div>
+          <div>
+            <div class="other-cert-name">Introduction to Marketing</div>
+            <div class="other-cert-issuer">Wharton / Coursera · 2021</div>
+          </div>
+        </div>
+        <div class="other-cert-item">
+          <div class="other-cert-icon">🎓</div>
+          <div>
+            <div class="other-cert-name">Brand Management</div>
+            <div class="other-cert-issuer">University of London / Coursera · 2021</div>
+          </div>
+        </div>
+        <div class="other-cert-item">
+          <div class="other-cert-icon">🚀</div>
+          <div>
+            <div class="other-cert-name">Product Manager Certificate</div>
+            <div class="other-cert-issuer">OpportuNest Batch 3 · 2022</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-section" id="skills">
+  <div class="container">
+    <div class="section-label reveal"><span>Core Competencies</span></div>
+    <h2 class="section-title reveal">Skills & Competencies</h2>
+    <div class="skills-grid" style="margin-top:40px;">
+      <div class="reveal">
+        <div class="skills-group-title">Technical & Operational Skills</div>
+        <div class="skill-item"><span class="skill-label">Microsoft Office Suite</span><div class="skill-bar"><div class="skill-fill" data-width=".9"></div></div></div>
+        <div class="skill-item"><span class="skill-label">Data Entry & Accuracy</span><div class="skill-bar"><div class="skill-fill" data-width=".88"></div></div></div>
+        <div class="skill-item"><span class="skill-label">HR Documentation & Archiving</span><div class="skill-bar"><div class="skill-fill" data-width=".85"></div></div></div>
+        <div class="skill-item"><span class="skill-label">Google Workspace</span><div class="skill-bar"><div class="skill-fill" data-width=".87"></div></div></div>
+        <div class="skill-item"><span class="skill-label">Operational Reporting</span><div class="skill-bar"><div class="skill-fill" data-width=".84"></div></div></div>
+        <div class="skill-item"><span class="skill-label">English — EF SET C2 (80/100)</span><div class="skill-bar"><div class="skill-fill" data-width=".95"></div></div></div>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="skills-group-title">HR Service & Interpersonal Skills</div>
+        <div class="skill-item"><span class="skill-label">Customer/Employee Service</span><div class="skill-bar"><div class="skill-fill" data-width=".9"></div></div></div>
+        <div class="skill-item"><span class="skill-label">Request Triaging & Escalation</span><div class="skill-bar"><div class="skill-fill" data-width=".82"></div></div></div>
+        <div class="skill-item"><span class="skill-label">Cross-cultural Communication</span><div class="skill-bar"><div class="skill-fill" data-width=".92"></div></div></div>
+        <div class="skill-item"><span class="skill-label">Attention to Detail</span><div class="skill-bar"><div class="skill-fill" data-width=".93"></div></div></div>
+        <div class="skill-item"><span class="skill-label">Confidentiality & Discretion</span><div class="skill-bar"><div class="skill-fill" data-width=".9"></div></div></div>
+        <div class="skill-item"><span class="skill-label">Time Management & Reliability</span><div class="skill-bar"><div class="skill-fill" data-width=".88"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INITIATIVE -->
+<section class="initiative-section" id="initiative">
+  <div class="init-bg"></div>
+  <div class="container">
+    <div class="section-label reveal"><span>Proposed Initiative</span></div>
+    <h2 class="section-title reveal">A Concept I'd Bring to Abbott</h2>
+    <p class="values-intro reveal reveal-delay-1">If given the opportunity to support Abbott's Global HR Services team, here is an initiative I would propose — designed to improve HR service quality, employee satisfaction, and concierge efficiency, aligned with Abbott's mission to help people live fuller lives.</p>
+    <div class="init-box reveal reveal-delay-2">
+      <div class="init-name">💙 Abbott CareConnect</div>
+      <div class="init-tagline">"Proactive HR Concierge: Reducing Roadblocks Before They Reach the Employee"</div>
+      <div class="init-grid">
+        <div>
+          <div class="init-col-title">Objectives</div>
+          <ul class="init-list">
+            <li>Reduce employee effort in navigating HR requests by creating a clearer, more intuitive inquiry routing system</li>
+            <li>Build a living FAQ resource from recurring concierge inquiries to deflect low-complexity repeat requests</li>
+            <li>Improve first-contact resolution rates for personal data, form navigation, and simple WD transactions</li>
+          </ul>
+        </div>
+        <div>
+          <div class="init-col-title">Implementation</div>
+          <ul class="init-list">
+            <li>Map high-volume, repetitive requests from service logs to identify top 10 recurring inquiry types</li>
+            <li>Collaborate with HR SMEs to develop clear, accurate resolution scripts and navigation guides</li>
+            <li>Pilot a weekly "Roadblock Report" — surfacing systemic issues and escalating insights to management</li>
+          </ul>
+        </div>
+        <div>
+          <div class="init-col-title">Expected Impact</div>
+          <ul class="init-list">
+            <li>Faster resolution of employee requests through structured concierge navigation tools</li>
+            <li>Reduced escalation rate for low-complexity inquiries within 3 months of rollout</li>
+            <li>Improved schedule adherence and service quality through structured, repeatable processes</li>
+          </ul>
+        </div>
+      </div>
+      <div class="init-align">
+        <div class="init-align-title">🔵 Alignment with Abbott's PACE Values & Role Purpose</div>
+        <div class="init-align-text">This initiative directly reflects Abbott's HR Services intern role purpose: operational excellence, concierge service delivery, proactive roadblock identification, and supporting employees with care, compassion, and confidence. It embodies the Accountable and Entrepreneurial values — taking ownership of quality while continuously driving process improvement. Above all, it reflects Patient-centered thinking: every employee who reaches HR deserves a response that is timely, accurate, and genuinely helpful.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Firdatul Janiah</div>
+  <div class="footer-role">HR Services Intern Candidate — Abbott Global HR Services</div>
+  <div class="footer-line"></div>
+  <div class="footer-contacts">
+    <a href="tel:+6281285192910">📞 (+62) 812-8519-2910</a>
+    <a href="mailto:fjaniah24@gmail.com">✉️ fjaniah24@gmail.com</a>
+    <a href="https://linkedin.com/in/firdatuljaniah" target="_blank">🔗 linkedin.com/in/firdatuljaniah</a>
+    <a>📍 Tangerang, Indonesia</a>
+  </div>
+  <div class="footer-note">Crafted with care for Abbott's mission — helping people live fuller lives through better health.</div>
+</footer>
+
+<script>
+  let currentGallery = null;
+  let currentIndex = 0;
+
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  function closeLightboxIfBg(e) {
+    if (e.target === document.getElementById('lightbox')) closeLightbox();
+  }
+
+  function navigateLightbox(dir) {
+    // placeholder
+  }
+
+  document.addEventListener('keydown', e => {
+    if (!document.getElementById('lightbox').classList.contains('active')) return;
+    if (e.key === 'Escape') closeLightbox();
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        e.target.querySelectorAll('.skill-fill').forEach(bar => {
+          setTimeout(() => { bar.style.transform = `scaleX(${bar.dataset.width})`; }, 300);
+        });
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
